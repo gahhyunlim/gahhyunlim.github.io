@@ -47,6 +47,7 @@ window.LETO={footer(){
   <h2>Contact</h2>
   <div class="links">
     <a href="${KAKAO}" target="_blank" rel="noopener"><b>Kakaotalk</b><span>open.kakao.com/o/shlgVZ1d</span></a>
+    <a href="mailto:gahhyunlim@naver.com"><b>Email</b><span>gahhyunlim@naver.com</span></a>
     <div class="ig"><b>Instagram</b><span><a href="${IG1}" target="_blank" rel="noopener">@gahhyun_</a><a href="${IG2}" target="_blank" rel="noopener">@letomakesmusic</a></span></div>
   </div>
 </div></section>
