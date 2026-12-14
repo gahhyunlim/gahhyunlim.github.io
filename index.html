@@ -609,7 +609,7 @@ const SUB=[["음악/사운드",/음악\/사운드/],["음악",/(^|, )음악(,|$)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const items=W.map(([t,a,al,d,p,k])=>{if(k==="o")p=[...(t==="흘러가도록"?[]:["작사"]),"작곡","편곡",...p.split(/,\s*/).filter(x=>!/^(작사|작곡|편곡|작편곡)$/.test(x))].join(", ");const pub=p.replace(/튠/g,"디지털 에디팅");return{t,a,al,d,p:pub,raw:p,k,key:a+"|"+al.replace(" (컴필레이션)",""),cats:CATS.filter(c=>c[3](p,k,t)).map(c=>c[0]),s:(t+" "+a+" "+al).toLowerCase()}});
 const count=id=>items.filter(i=>i.cats.includes(id)).length;
-let cur="mix",desc=true,limit=48;
+let cur="mix",desc=true,limit=24;
 try{const h=location.hash.slice(1);if(CATS.some(c=>c[0]===h))cur=h}catch(e){}
 const $=id=>document.getElementById(id);
 $("chips").innerHTML=CATS.map(([id,ko,en])=>`<button class="chip" type="button" data-c="${id}" aria-pressed="false"><span class="lb" data-t="${esc(en)}">${esc(en)}</span><small>${count(id)}</small></button>`).join("");
@@ -637,10 +637,10 @@ function render(){
     html+=`<div class="ar">${esc(i.a)}</div><div class="dt">${esc(i.d?i.d.slice(0,4):"")}</div><div class="tags" title="${esc(i.p)}">${tags}</div></article>`}
   $("list").innerHTML=html;$("more").hidden=r.length<=limit;$("more").textContent=`더 보기`;
 }
-function pick(c){cur=c;limit=48;$("q").value="";try{history.replaceState(null,"","#"+cur)}catch(e){}render()}
+function pick(c){cur=c;limit=24;$("q").value="";try{history.replaceState(null,"","#"+cur)}catch(e){}render()}
 document.addEventListener("click",e=>{const g=e.target.closest(".go"),c=e.target.closest(".card"),inPf=e.target.closest(".pf");const was=c&&c.classList.contains("open");document.querySelectorAll(".card.open").forEach(x=>x.classList.remove("open"));if(inPf)return;if(g){if(!was)c.classList.add("open");return}const b=e.target.closest("[data-c]");if(!b)return;pick(b.dataset.c);});
 addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".card.open").forEach(x=>x.classList.remove("open"))});
-$("q").addEventListener("input",()=>{limit=48;render()});
+$("q").addEventListener("input",()=>{limit=24;render()});
 $("more").addEventListener("click",()=>{limit+=48;render()});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(CATS.some(c=>c[0]===h)){cur=h;render()}});
 render();
