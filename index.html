@@ -17,7 +17,6 @@
 <body class="page-works">
 <script src="/assets/data.js"></script>
 <script src="/assets/site.js"></script>
-<script>{const h=location.hash.slice(1);if(h==="clients"||h==="teaching")location.replace("/"+h+"/")}</script>
 <h1 class="vh" id="top">LETO</h1>
 <section class="band works" id="works"><div class="wrap">
   <h2>Works</h2>
@@ -86,6 +85,30 @@ addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(CATS.some(c
 render();
 }
 </script>
+<section class="clients" id="clients">
+  <h2>Thank you for having me!</h2>
+  <div class="marq" id="cl-marq"></div>
+</section>
+<script>
+{const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+{const AL={"강지원":"강지원 (Kangziwon)","HAEUN (서하은)":"HAEUN","김리연 (김지수)":"김리연","한이빈 (연출)":"한이빈"},SELF=new Set(["가현","오오(OHOH)"]);
+const ns=[...new Set(W.flatMap(w=>w[1].split(/,\s*/)).map(n=>AL[n.trim()]||n.trim()).filter(n=>n&&!SELF.has(n)))].sort((a,b)=>a.localeCompare(b,"ko"));
+const R=8,g=Array.from({length:R},()=>[]);ns.forEach((n,i)=>g[i%R].push(n));
+const row=(a,c)=>a.map(n=>`<span${c}>${esc(n)}</span>`).join("");
+$("cl-marq").innerHTML=g.map(a=>`<div class="mrow"><div class="track">${row(a,"")+row(a,' class="dup" aria-hidden="true"')}</div></div>`).join("");
+requestAnimationFrame(()=>document.querySelectorAll("#cl-marq .track").forEach((t,i)=>{t.style.animationDuration=Math.max(20,t.scrollWidth/2/25)+"s";t.style.animationDelay=-(i*7)+"s"}));}
+}
+</script>
+
+<section class="teaching" id="teaching">
+  <h2>Teaching</h2>
+  <div class="tl">
+    <article class="tc"><img src="teaching/melodyne.jpg" alt="4-Week Melodyne Course 포스터" loading="lazy"><div class="tt">4-Week Melodyne Course</div><div class="ts">실전 요령 위주 멜로다인 4주 완성 온라인 특강</div><div class="tp">2026.10.02 – 10.23</div></article>
+    <article class="tc"><div class="tx" aria-hidden="true"><span>2020 –</span><b>Private<br>Lessons</b></div><div class="tt">Private Lessons</div><div class="ts">1:1 레슨 · DAW 작편곡, 믹싱·마스터링, 음향 입시, 음원 발매</div><div class="tp">2020 – Present</div></article>
+    <article class="tc"><div class="tx" aria-hidden="true"><span>2020 – 2025</span><b>Music<br>Academy</b></div><div class="tt">Music Academy Instructor</div><div class="ts">남주희실용음악학원 강남점 · 음향, DAW 작편곡(Logic Pro), 보컬</div><div class="tp">2020 – 2025</div></article>
+  </div>
+</section>
 <script>LETO.footer()</script>
 <script>
 {const L=document.getElementById("list"),B=document.querySelectorAll(".tools .view button");
