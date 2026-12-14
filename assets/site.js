@@ -1,6 +1,6 @@
 // 사이트 공용: 상단(로고·햄버거·커버 띠), 사이드 메뉴, Contact·푸터, 맨 위로 버튼
 (()=>{
-const MENU=[["Works","/"],["Clients","/clients/"],["Teaching","/teaching/"],["Journal","/journal/"]];
+const MENU=[["Works","/"],["Journal","/journal/"]];
 const path=location.pathname.replace(/index\.html$/,"");
 const isCur=h=>h==="/"?path==="/":path.startsWith(h);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
