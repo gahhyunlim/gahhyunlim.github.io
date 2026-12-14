@@ -1,6 +1,6 @@
-"""index.html이 참조하는 벅스 앨범 커버(covers/숫자.jpg) 중 없는 것만 벅스에서 받아 저장."""
+"""assets/data.js(작업곡 데이터)가 참조하는 벅스 앨범 커버(covers/숫자.jpg) 중 없는 것만 벅스에서 받아 저장."""
 import os, re, sys, time, urllib.request
-html = open("index.html", encoding="utf-8").read()
+html = open("assets/data.js", encoding="utf-8").read()
 ids = sorted(set(re.findall(r'["/](\d{5,9})\.jpg"', html)))
 os.makedirs("covers", exist_ok=True)
 got, fail = 0, []
