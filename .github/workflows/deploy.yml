@@ -28,6 +28,10 @@ jobs:
           git diff --cached --quiet || (git commit -m "Add covers from Bugs [skip ci]" && git push)
       - name: Build journal
         run: python3 scripts/build_journal.py
+      - name: Cache-bust shared assets
+        run: |
+          v=${GITHUB_SHA::7}
+          find . -name index.html -not -path './.git/*' -exec sed -i -E "s#/assets/(site\.js|site\.css|data\.js)\"#/assets/\1?v=$v\"#g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
