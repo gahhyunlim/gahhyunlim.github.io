@@ -9,7 +9,7 @@ const LOGO=`<svg class="logo" viewBox="831 1122 1341 750" role="img" aria-label=
 const me=document.currentScript;
 me.insertAdjacentHTML("beforebegin",`<header class="top"><div class="wrap">
 <div class="r1"><a class="mark" href="/">${LOGO}<span>Leto makes music.. and more</span></a><button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="dw"><i></i><i></i><i></i></button></div>
-<div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>
+${path.startsWith("/journal/")?"":`<div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>`}
 <nav class="r2"><a href="${path==="/"?"":"/"}#works">Works</a><a href="${path==="/"?"":"/"}#clients">Clients</a><a href="${path==="/"?"":"/"}#teaching">Teaching</a><a href="#contact">Contact</a></nav>
 </div></header>
 <div class="dw" id="dw" aria-hidden="true"><div class="ov"></div><div class="pn" role="dialog" aria-modal="true" aria-label="메뉴">
@@ -20,7 +20,7 @@ me.insertAdjacentHTML("beforebegin",`<header class="top"><div class="wrap">
 </div></div>`);
 
 // 커버 띠
-if(typeof COV!=="undefined"){const fs=[...new Set([...Object.values(COV),...(typeof CT!=="undefined"?Object.values(CT):[])])];
+if(typeof COV!=="undefined"&&document.getElementById("reel")){const fs=[...new Set([...Object.values(COV),...(typeof CT!=="undefined"?Object.values(CT):[])])];
 for(let i=fs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fs[i],fs[j]]=[fs[j],fs[i]]}
 const one=fs.slice(0,32).map(f=>`<img src="/covers/${esc(f)}" alt="">`).join("");document.getElementById("reel").innerHTML=one+one;}
 
