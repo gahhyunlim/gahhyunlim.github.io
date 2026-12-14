@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Journal 페이지 만들기 (배포 때 자동 실행).
+"""Journal·Resources 페이지 만들기 (배포 때 자동 실행).
 
-journal/posts/YYYY-MM-DD-slug.md 파일들을 읽어
-  journal/index.html          글 목록
-  journal/<slug>/index.html   글 하나
+{journal,resources}/posts/YYYY-MM-DD-slug.md 파일들을 읽어
+  <코너>/index.html          글 목록
+  <코너>/<slug>/index.html   글 하나
 를 만든다.
 
 글 파일 형식:
@@ -17,7 +17,7 @@ summary: 목록에 보일 한 줄 (없어도 됨)
 import html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POSTS = os.path.join(ROOT, "journal", "posts")
+SECTIONS = [("journal", "Journal"), ("resources", "Resources")]
 
 
 def head_from_index():
@@ -82,11 +82,11 @@ def read_post(path):
             "draft": meta.get("draft", "").lower() in ("true", "yes", "1"), "body": body}
 
 
-def page(head, title, desc, main):
+def page(head, title, desc, main, sec="journal"):
     h = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", head, count=1)
     if desc:
         h += f'\n<meta name="description" content="{html.escape(desc)}">'
-    return (h + '\n</head>\n<body class="page-journal">\n<script src="/assets/data.js"></script>\n'
+    return (h + f'\n</head>\n<body class="page-{sec}">\n<script src="/assets/data.js"></script>\n'
             '<script src="/assets/site.js"></script>\n' + main + "\n<script>LETO.footer()</script>\n</body>\n</html>\n")
 
 
@@ -94,40 +94,46 @@ def dot(d):
     return d.replace("-", ".")
 
 
-def main():
-    head = head_from_index()
+def build(head, sec, name):
+    posts_dir = os.path.join(ROOT, sec, "posts")
     posts = []
-    if os.path.isdir(POSTS):
-        for f in sorted(os.listdir(POSTS)):
+    if os.path.isdir(posts_dir):
+        for f in sorted(os.listdir(posts_dir)):
             if f.endswith(".md"):
-                p = read_post(os.path.join(POSTS, f))
+                p = read_post(os.path.join(posts_dir, f))
                 if not p["draft"]:
                     posts.append(p)
     posts.sort(key=lambda p: p["date"], reverse=True)
 
     for p in posts:
-        main_html = (f'<article class="post"><div class="in"><a class="bk" href="/journal/">← Journal</a>\n'
+        main_html = (f'<article class="post"><div class="in"><a class="bk" href="/{sec}/">← {name}</a>\n'
                      f'<h1>{html.escape(p["title"])}</h1>\n'
                      f'<p class="pd"><time datetime="{p["date"]}">{dot(p["date"])}</time></p>\n'
                      f'<div class="bd">\n{md(p["body"])}\n</div></div></article>')
-        out = os.path.join(ROOT, "journal", p["slug"], "index.html")
+        out = os.path.join(ROOT, sec, p["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(page(head, f'{p["title"]} — LETO Journal', p["summary"], main_html))
+        open(out, "w", encoding="utf-8").write(page(head, f'{p["title"]} — LETO {name}', p["summary"], main_html, sec))
 
     if posts:
         items = "\n".join(
-            f'<li><a href="/journal/{p["slug"]}/"><time class="wd" datetime="{p["date"]}">{dot(p["date"])}</time>'
+            f'<li><a href="/{sec}/{p["slug"]}/"><time class="wd" datetime="{p["date"]}">{dot(p["date"])}</time>'
             f'<span class="wt">{html.escape(p["title"])}</span>'
             + (f'<span class="ws">{html.escape(p["summary"])}</span>' if p["summary"] else "")
             + "</a></li>" for p in posts)
         lst = f'<ul class="wl">\n{items}\n</ul>'
     else:
         lst = '<p class="wl-empty">첫 글을 준비하고 있어요.</p>'
-    idx = f'<h1 class="vh">Journal — LETO</h1>\n<section class="pg"><h2>Journal</h2>\n{lst}\n</section>'
-    os.makedirs(os.path.join(ROOT, "journal"), exist_ok=True)
-    open(os.path.join(ROOT, "journal", "index.html"), "w", encoding="utf-8").write(
-        page(head, "Journal — LETO", "", idx))
-    print(f"journal: {len(posts)} post(s)")
+    idx = f'<h1 class="vh">{name} — LETO</h1>\n<section class="pg"><h2>{name}</h2>\n{lst}\n</section>'
+    os.makedirs(os.path.join(ROOT, sec), exist_ok=True)
+    open(os.path.join(ROOT, sec, "index.html"), "w", encoding="utf-8").write(
+        page(head, f"{name} — LETO", "", idx, sec))
+    print(f"{sec}: {len(posts)} post(s)")
+
+
+def main():
+    head = head_from_index()
+    for sec, name in SECTIONS:
+        build(head, sec, name)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 // 사이트 공용: 상단(로고·햄버거·커버 띠), 사이드 메뉴, Contact·푸터, 맨 위로 버튼
 (()=>{
-const MENU=[["Works","/"],["Journal","/journal/"]];
+const MENU=[["Works","/"],["Journal","/journal/"],["Resources","/resources/"]];
 const path=location.pathname.replace(/index\.html$/,"");
 const isCur=h=>h==="/"?path==="/":path.startsWith(h);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -9,8 +9,8 @@ const LOGO=`<svg class="logo" viewBox="831 1122 1341 750" role="img" aria-label=
 const me=document.currentScript;
 me.insertAdjacentHTML("beforebegin",`<header class="top"><div class="wrap">
 <div class="r1"><a class="mark" href="/">${LOGO}<span>Leto makes music.. and more</span></a><button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="dw"><i></i><i></i><i></i></button></div>
-${path.startsWith("/journal/")?"":`<div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>`}
-${path.startsWith("/journal/")?"":`<nav class="r2"><a href="${path==="/"?"":"/"}#works">Works</a><a href="${path==="/"?"":"/"}#clients">Clients</a><a href="${path==="/"?"":"/"}#teaching">Teaching</a><a href="#contact">Contact</a></nav>`}
+${path!=="/"?"":`<div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>`}
+${path!=="/"?"":`<nav class="r2"><a href="${path==="/"?"":"/"}#works">Works</a><a href="${path==="/"?"":"/"}#clients">Clients</a><a href="${path==="/"?"":"/"}#teaching">Teaching</a><a href="#contact">Contact</a></nav>`}
 </div></header>
 <div class="dw" id="dw" aria-hidden="true"><div class="ov"></div><div class="pn" role="dialog" aria-modal="true" aria-label="메뉴">
 <button class="x" type="button" aria-label="메뉴 닫기">×</button>
