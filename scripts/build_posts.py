@@ -122,7 +122,7 @@ def build(head, sec, name):
             + "</a></li>" for p in posts)
         lst = f'<ul class="wl">\n{items}\n</ul>'
     else:
-        lst = '<p class="wl-empty">첫 글을 준비하고 있어요.</p>'
+        lst = '<p class="wl-empty" data-en="First post coming soon.">첫 글을 준비하고 있어요.</p>'
     idx = f'<h1 class="vh">{name} — LETO</h1>\n<section class="pg"><h2>{name}</h2>\n{lst}\n</section>'
     os.makedirs(os.path.join(ROOT, sec), exist_ok=True)
     open(os.path.join(ROOT, sec, "index.html"), "w", encoding="utf-8").write(

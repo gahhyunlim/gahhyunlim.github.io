@@ -295,3 +295,7 @@ html.dw-lock{overflow:hidden}
 .share-msg{position:fixed;left:50%;bottom:max(52px,calc(env(safe-area-inset-bottom) + 36px));z-index:21;max-width:calc(100vw - 152px);padding:11px 16px;background:#1e3135;color:#fff;font-size:14px;line-height:1.4;overflow-wrap:anywhere;transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
 .share-msg.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:640px){.share{bottom:max(52px,calc(env(safe-area-inset-bottom) + 36px));right:16px;border-radius:50%;background:rgba(255,255,255,.6);border-color:rgba(30,49,53,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+/* ===== 언어 버튼 ===== */
+.lang{flex:none;margin:-6px 0 0 auto;height:44px;padding:0 4px;display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;font:500 13px/1 Archivo,Pretendard,sans-serif;letter-spacing:.04em;color:var(--mute)}
+.lang .on{color:var(--ink);font-weight:800}
+.lang:hover{color:var(--rec)}
