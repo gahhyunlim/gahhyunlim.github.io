@@ -52,10 +52,24 @@ window.LETO={footer(){
   </div>
 </div></section>
 <footer><div class="wrap">© Studio LETO · 스튜디오 레토</div></footer>
-<button class="totop" id="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>`);
+<button class="totop" id="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
+<button class="share" id="share" type="button" aria-label="이 페이지 주소 공유"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M6.5 9.5l3-3M7.5 4.5 9 3a2.83 2.83 0 0 1 4 4l-1.5 1.5M8.5 11.5 7 13a2.83 2.83 0 0 1-4-4l1.5-1.5"/></svg></button>
+<div class="share-msg" id="share-msg" role="status" aria-live="polite"></div>`);
   const b=document.getElementById("totop");
   const f=()=>b.classList.toggle("show",scrollY>innerHeight*.8);
   addEventListener("scroll",f,{passive:true});f();
   b.addEventListener("click",()=>{const r=matchMedia("(prefers-reduced-motion: reduce)").matches;scrollTo({top:0,behavior:r?"auto":"smooth"})});
+  // 공유 버튼: 폰은 기본 공유창, 컴퓨터는 주소 복사
+  const sh=document.getElementById("share"),msg=document.getElementById("share-msg");let tm;
+  const say=t=>{msg.textContent=t;msg.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>msg.classList.remove("on"),2000)};
+  const copy=async u=>{
+    try{await navigator.clipboard.writeText(u);return true}catch(e){}
+    const i=document.createElement("textarea");i.value=u;i.readOnly=true;i.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.append(i);i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}i.remove();sh.focus({preventScroll:true});return ok};
+  sh.addEventListener("click",async()=>{
+    const u=location.origin+path;
+    if(navigator.share&&matchMedia("(pointer: coarse)").matches){
+      try{await navigator.share({title:document.title,url:u});return}catch(e){if(e.name==="AbortError")return}}
+    say(await copy(u)?"주소 복사됨":u)});
 }};
 })();
