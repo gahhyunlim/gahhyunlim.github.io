@@ -14,7 +14,7 @@ summary: 목록에 보일 한 줄 (없어도 됨)
 ---
 본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---)
 """
-import html, os, re, sys
+import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECTIONS = [("journal", "Journal"), ("resources", "Resources")]
@@ -127,6 +127,9 @@ def build(head, sec, name):
     os.makedirs(os.path.join(ROOT, sec), exist_ok=True)
     open(os.path.join(ROOT, sec, "index.html"), "w", encoding="utf-8").write(
         page(head, f"{name} — LETO", "", idx, sec))
+    # 홈 미리 보기용: 최근 글 5개 (제목·날짜·주소)
+    feed = [{"title": p["title"], "date": p["date"], "url": f"/{sec}/{p['slug']}/"} for p in posts[:5]]
+    open(os.path.join(ROOT, sec, "feed.json"), "w", encoding="utf-8").write(json.dumps(feed, ensure_ascii=False))
     print(f"{sec}: {len(posts)} post(s)")
 
 

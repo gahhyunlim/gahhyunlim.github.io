@@ -118,6 +118,24 @@ requestAnimationFrame(()=>document.querySelectorAll("#cl-marq .track").forEach((
     <article class="tc"><div class="tx" aria-hidden="true"><span>2020 – 2025</span><b>Music<br>Academy</b></div><div class="tt">Music Academy Instructor</div><div class="ts" data-en="Namjuhee Music Academy, Gangnam · Audio, DAW composition &amp; arrangement (Logic Pro), vocals">남주희실용음악학원 강남점 · 음향, DAW 작편곡(Logic Pro), 보컬</div><div class="tp">2020 – 2025</div></article>
   </div>
 </section>
+
+<section class="jp" id="journal" hidden>
+  <h2><a href="/journal/">Journal</a></h2>
+  <ul class="wl" id="jp-list"></ul>
+  <a class="jp-more" href="/journal/" data-en="See all →">전체 보기 →</a>
+</section>
+<script>
+// Journal 미리 보기: 최근 5개 제목, 7일 이내 글은 NEW
+fetch("/journal/feed.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(ps=>{
+  if(!ps.length)return;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const now=Date.now(),DAY=864e5;
+  document.getElementById("jp-list").innerHTML=ps.slice(0,5).map(p=>{
+    const isNew=now-new Date(p.date+"T00:00:00+09:00").getTime()<7*DAY;
+    return `<li><a href="${esc(p.url)}"><time class="wd" datetime="${esc(p.date)}">${esc(p.date.replace(/-/g,"."))}</time><span class="wt">${esc(p.title)}${isNew?'<span class="new">NEW</span>':""}</span></a></li>`}).join("");
+  document.getElementById("journal").hidden=false;
+}).catch(()=>{});
+</script>
 <script>LETO.footer()</script>
 <script>
 {const L=document.getElementById("list"),B=document.querySelectorAll(".tools .view button");
