@@ -12,7 +12,7 @@ title: 제목
 date: 2026-12-14
 summary: 목록에 보일 한 줄 (없어도 됨)
 ---
-본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---)
+본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
 """
 import html, json, os, re, sys
 
@@ -50,6 +50,12 @@ def md(text):
             out.append(f"<h{lv}>{inline(m.group(2))}</h{lv}>")
             if len(lines) > 1:
                 out.append(md("\n".join(lines[1:])))
+        elif len(lines) >= 2 and all(l.strip().startswith("|") for l in lines):
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
+            rows = [r for r in rows if not all(re.fullmatch(r":?-{3,}:?", c) for c in r)]
+            th = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+            tb = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
         elif all(l.startswith(">") for l in lines):
             out.append("<blockquote><p>" + "<br>".join(inline(l[1:].strip()) for l in lines) + "</p></blockquote>")
         elif all(re.match(r"\s*[-*]\s+", l) for l in lines):

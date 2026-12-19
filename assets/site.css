@@ -287,6 +287,10 @@ html.dw-lock{overflow:hidden}
 .post .bd ul,.post .bd ol{margin:0 0 1.3em;padding-left:1.3em}
 .post .bd hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .post .bd a{text-underline-offset:3px}
+.post .bd .tw{overflow-x:auto;margin:0 0 1.3em}
+.post .bd table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.6}
+.post .bd th,.post .bd td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post .bd th{border-bottom:1px solid var(--ink);white-space:nowrap}
 /* ===== 공유 버튼: 맨 위로 버튼 자리, 그 버튼이 나오면 위로 비켜남 ===== */
 .share{position:fixed;right:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:20;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid #1e3135;border-radius:0;background:#fff;color:#1e3135;cursor:pointer;transition:transform .25s,background .2s,color .2s}
 .totop.show~.share{transform:translateY(-52px)}
