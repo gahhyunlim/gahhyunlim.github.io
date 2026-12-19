@@ -132,7 +132,7 @@ fetch("/journal/feed.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(ps
   const now=Date.now(),DAY=864e5;
   document.getElementById("jp-list").innerHTML=ps.slice(0,5).map(p=>{
     const isNew=now-new Date(p.date+"T00:00:00+09:00").getTime()<7*DAY;
-    return `<li><a href="${esc(p.url)}"><time class="wd" datetime="${esc(p.date)}">${esc(p.date.replace(/-/g,"."))}</time><span class="wt">${esc(p.title)}${isNew?'<span class="new">NEW</span>':""}</span></a></li>`}).join("");
+    return `<li><a href="${esc(p.url)}"><time class="wd" datetime="${esc(p.date)}">${esc(p.date.replace(/-/g,"."))}</time><span class="wt">${esc(p.title)}${isNew?'<span class="new" aria-label="new">N</span>':""}</span></a></li>`}).join("");
   document.getElementById("journal").hidden=false;
 }).catch(()=>{});
 </script>
