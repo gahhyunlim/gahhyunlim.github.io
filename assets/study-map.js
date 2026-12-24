@@ -135,6 +135,7 @@ label();fb.onclick=()=>full(!box.classList.contains("full"));
 for(const v of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(v,()=>{if(!fsEl()&&box.classList.contains("full"))full(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("full"))full(false)});
 
+$("sm-in").setAttribute("aria-label",T("확대","Zoom in"));$("sm-out").setAttribute("aria-label",T("축소","Zoom out"));$("sm-shp").setAttribute("aria-label",T("모양","Shape"));
 lists();
 $("sm-tabs").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.m===M.id)return;M=MAPS.find(m=>m.id===b.dataset.m);({D,cats,N,by,E}=get(M));hov=null;grow=still?1:0;lists();home()};
 $("sm-cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;sel=null;to=null;spin=false;vy=vp=0;if(cat){const a=N.filter(n=>n.cat===cat);face(Q.map(q=>a.reduce((s,n)=>s+pos(n)[q],0)),small.matches?1:1.1)}show()};
