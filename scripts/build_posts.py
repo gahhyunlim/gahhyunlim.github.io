@@ -4,7 +4,7 @@
 {journal,resources}/posts/YYYY-MM-DD-slug.md 파일들을 읽어
   <코너>/index.html          글 목록
   <코너>/<slug>/index.html   글 하나
-를 만든다.
+를 만든다. Study map은 Resources 목록 맨 위에 들어가고, 옛 주소 /study-map/은 /resources/로 넘긴다.
 
 글 파일 형식:
 ---
@@ -102,6 +102,17 @@ def dot(d):
     return d.replace("-", ".")
 
 
+def post_list(sec, posts):
+    if not posts:
+        return ""
+    items = "\n".join(
+        f'<li><a href="/{sec}/{p["slug"]}/"><time class="wd" datetime="{p["date"]}">{dot(p["date"])}</time>'
+        f'<span class="wt">{html.escape(p["title"])}</span>'
+        + (f'<span class="ws">{html.escape(p["summary"])}</span>' if p["summary"] else "")
+        + "</a></li>" for p in posts)
+    return f'<ul class="wl">\n{items}\n</ul>'
+
+
 def build(head, sec, name):
     posts_dir = os.path.join(ROOT, sec, "posts")
     posts = []
@@ -122,15 +133,7 @@ def build(head, sec, name):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page(head, f'{p["title"]} — LETO {name}', p["summary"], main_html, sec))
 
-    if posts:
-        items = "\n".join(
-            f'<li><a href="/{sec}/{p["slug"]}/"><time class="wd" datetime="{p["date"]}">{dot(p["date"])}</time>'
-            f'<span class="wt">{html.escape(p["title"])}</span>'
-            + (f'<span class="ws">{html.escape(p["summary"])}</span>' if p["summary"] else "")
-            + "</a></li>" for p in posts)
-        lst = f'<ul class="wl">\n{items}\n</ul>'
-    else:
-        lst = '<p class="wl-empty" data-en="First post coming soon.">첫 글을 준비하고 있어요.</p>'
+    lst = post_list(sec, posts) or '<p class="wl-empty" data-en="First post coming soon.">첫 글을 준비하고 있어요.</p>'
     idx = f'<h1 class="vh">{name} — LETO</h1>\n<section class="pg"><h2>{name}</h2>\n{lst}\n</section>'
     os.makedirs(os.path.join(ROOT, sec), exist_ok=True)
     open(os.path.join(ROOT, sec, "index.html"), "w", encoding="utf-8").write(
@@ -143,7 +146,7 @@ def build(head, sec, name):
 
 
 def study_map(head, posts):
-    """study-map/map.json + 글의 map: 항목 → study-map/index.html"""
+    """study-map/map.json + 글의 map: 항목 → Resources 맨 위에 넣기"""
     src = os.path.join(ROOT, "study-map", "map.json")
     if not os.path.exists(src):
         return
@@ -158,9 +161,8 @@ def study_map(head, posts):
     data["nodes"] = [{k: v for k, v in n.items() if k not in ("date",)} for n in data["nodes"]]
     data["edges"] = [e[:2] for e in data["edges"]]
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    main_html = f"""<h1 class="vh">Study map — LETO</h1>
-<section class="sm" id="sm-top">
-<div class="hd"><h2>Study map</h2></div>
+    main_html = f"""<section class="sm" id="sm-top">
+<div class="hd"><h3>Study map</h3></div>
 <div class="cats" id="sm-cats"></div>
 <div class="box"><div class="stage"><canvas id="sm-cv" tabindex="0" role="img" aria-label="Study map 3D"></canvas>
 <div class="nt" id="sm-nt" aria-live="polite" hidden></div>
@@ -168,11 +170,21 @@ def study_map(head, posts):
 <div class="all" id="sm-all"></div>
 </section>
 <script type="application/json" id="sm-data">{blob}</script>"""
-    h = page(head + '\n<link rel="stylesheet" href="/assets/study-map.css">', "Study map — LETO",
-             "AI를 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "map")
+    # 자료 글이 생기면 지도 아래에 목록으로 붙음
+    items = post_list("resources", [p for p in posts if p["url"].startswith("/resources/")])
+    main_html = ("<h1 class=\"vh\">Resources — LETO</h1>\n<section class=\"pg pgt\"><h2>Resources</h2></section>\n" + main_html
+                 + (f"\n<section class=\"pg\">{items}</section>" if items else ""))
+    h = page(head + '\n<link rel="stylesheet" href="/assets/study-map.css">', "Resources — LETO",
+             "AI를 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "resources")
     # 안내 문구의 번역이 끝난 뒤에 그려야 해서 footer() 다음에 불러옴
     h = h.replace("<script>LETO.footer()</script>", '<script>LETO.footer()</script>\n<script src="/assets/study-map.js"></script>')
-    open(os.path.join(ROOT, "study-map", "index.html"), "w", encoding="utf-8").write(h)
+    open(os.path.join(ROOT, "resources", "index.html"), "w", encoding="utf-8").write(h)
+    open(os.path.join(ROOT, "study-map", "index.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>Study map — LETO</title>\n'
+        '<link rel="canonical" href="https://letomakesmusic.com/resources/">\n'
+        '<script>location.replace("/resources/"+location.hash)</script>\n'
+        '<meta http-equiv="refresh" content="0;url=/resources/"></head>\n'
+        '<body><a href="/resources/">Resources</a></body></html>\n')
     print(f"study-map: {len(data['nodes'])} concepts")
 
 
