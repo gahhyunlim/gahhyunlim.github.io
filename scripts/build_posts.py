@@ -11,7 +11,7 @@
 title: 제목
 date: 2026-12-14
 summary: 목록에 보일 한 줄 (없어도 됨)
-map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json)
+map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json, sound.json)
 ---
 본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
 """
@@ -145,28 +145,37 @@ def build(head, sec, name):
     return posts
 
 
+STUDY_MAPS = [("ai", "AI", "map.json"), ("sound", "Sound", "sound.json")]
+
+
 def study_map(head, posts):
-    """study-map/map.json + 글의 map: 항목 → Resources 맨 위에 넣기"""
-    src = os.path.join(ROOT, "study-map", "map.json")
-    if not os.path.exists(src):
-        return
-    data = json.load(open(src, encoding="utf-8"))
-    spots = {x["id"]: x for x in data["cats"] + data["nodes"]}
+    """study-map/의 지도 파일들 + 글의 map: 항목 → Resources 맨 위에 넣기"""
+    maps, spots = [], {}
+    for mid, _, f in STUDY_MAPS:
+        m = json.load(open(os.path.join(ROOT, "study-map", f), encoding="utf-8"))
+        own = {x["id"]: x for x in m["cats"] + m["nodes"]}
+        if dup := own.keys() & spots.keys():
+            sys.exit(f"study-map: 다른 지도와 id 중복 {dup} ({f})")
+        spots.update(own)
+        maps.append({"id": mid, **m})
     for p in sorted(posts, key=lambda p: p["date"], reverse=True):
         for i in p["map"]:
             if i in spots:
                 spots[i].setdefault("links", []).append({"title": p["title"], "date": p["date"], "url": p["url"]})
             else:
                 print(f"study-map: '{i}' 없음 ({p['slug']})")
-    data["nodes"] = [{k: v for k, v in n.items() if k not in ("date",)} for n in data["nodes"]]
-    data["edges"] = [e[:2] for e in data["edges"]]
-    blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    for m in maps:
+        m["nodes"] = [{k: v for k, v in n.items() if k != "date"} for n in m["nodes"]]
+        m["edges"] = [e[:2] for e in m["edges"]]
+    tabs = "".join(f'<button type="button" data-m="{i}" aria-pressed="false">{n}</button>' for i, n, _ in STUDY_MAPS)
+    blob = json.dumps(maps, ensure_ascii=False).replace("<", "\\u003c")
     main_html = f"""<section class="sm" id="sm-top">
-<div class="hd"><h3>Study map</h3></div>
+<div class="hd"><h3>Study map</h3><div class="tabs" id="sm-tabs" role="group" aria-label="Study map">{tabs}</div></div>
 <div class="cats" id="sm-cats"></div>
-<div class="box"><div class="stage"><canvas id="sm-cv" tabindex="0" role="img" aria-label="Study map 3D"></canvas>
+<div class="box" id="sm-box"><div class="stage"><canvas id="sm-cv" tabindex="0" role="img" aria-label="Study map 3D"></canvas>
 <div class="nt" id="sm-nt" aria-live="polite" hidden></div>
-<div class="zm"><button type="button" id="sm-out" aria-label="축소">−</button><button type="button" id="sm-in" aria-label="확대">+</button><button type="button" id="sm-reset" data-en="Reset">처음으로</button></div></div></div>
+<div class="zm shp" id="sm-shp" role="group" aria-label="모양"><button type="button" data-s="globe" aria-pressed="true" data-en="Globe">지구본</button><button type="button" data-s="net" aria-pressed="false" data-en="Network">네트워크</button></div>
+<div class="zm"><button type="button" id="sm-out" aria-label="축소">−</button><button type="button" id="sm-in" aria-label="확대">+</button><button type="button" id="sm-reset" data-en="Reset">처음으로</button><button type="button" id="sm-full"></button></div></div></div>
 <div class="all" id="sm-all"></div>
 </section>
 <script type="application/json" id="sm-data">{blob}</script>"""
@@ -175,7 +184,7 @@ def study_map(head, posts):
     main_html = ("<h1 class=\"vh\">Resources — LETO</h1>\n<section class=\"pg pgt\"><h2>Resources</h2></section>\n" + main_html
                  + (f"\n<section class=\"pg\">{items}</section>" if items else ""))
     h = page(head + '\n<link rel="stylesheet" href="/assets/study-map.css">', "Resources — LETO",
-             "AI를 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "resources")
+             "AI와 음향을 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "resources")
     # 안내 문구의 번역이 끝난 뒤에 그려야 해서 footer() 다음에 불러옴
     h = h.replace("<script>LETO.footer()</script>", '<script>LETO.footer()</script>\n<script src="/assets/study-map.js"></script>')
     open(os.path.join(ROOT, "resources", "index.html"), "w", encoding="utf-8").write(h)
@@ -185,7 +194,7 @@ def study_map(head, posts):
         '<script>location.replace("/resources/"+location.hash)</script>\n'
         '<meta http-equiv="refresh" content="0;url=/resources/"></head>\n'
         '<body><a href="/resources/">Resources</a></body></html>\n')
-    print(f"study-map: {len(data['nodes'])} concepts")
+    print("study-map: " + ", ".join(f"{m['id']} {len(m['nodes'])}" for m in maps))
 
 
 def main():

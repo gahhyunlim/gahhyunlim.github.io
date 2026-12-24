@@ -1,10 +1,10 @@
 {
 "cats":[
-{"id": "ml", "ko": "머신러닝 기초", "en": "ML basics", "color": "#1e3135"},
-{"id": "data", "ko": "데이터 준비", "en": "Data prep", "color": "#4a7e88"},
-{"id": "train", "ko": "학습", "en": "Training", "color": "#b4532f"},
-{"id": "reg", "ko": "과적합 막기", "en": "Regularization", "color": "#7a5c8e"},
-{"id": "eval", "ko": "평가", "en": "Evaluation", "color": "#a67c14"}
+{"id": "ml", "ko": "머신러닝 기초", "en": "ML basics", "color": "#3f62a8"},
+{"id": "data", "ko": "데이터 준비", "en": "Data prep", "color": "#3c8a94"},
+{"id": "train", "ko": "학습", "en": "Training", "color": "#c4603f"},
+{"id": "reg", "ko": "과적합 막기", "en": "Regularization", "color": "#7d64a8"},
+{"id": "eval", "ko": "평가", "en": "Evaluation", "color": "#b98a2a"}
 ],
 "nodes":[
 {"id": "gen", "cat": "ml", "size": 3, "date": "2026-12-22", "ko": "일반화", "en": "Generalization", "kd": "처음 보는 데이터도 잘 맞히는 능력. 모델을 만드는 진짜 목적", "ed": "Doing well on data the model has never seen. The real goal of training"},
