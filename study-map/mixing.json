@@ -9,7 +9,7 @@
 ],
 "nodes":[
 {"id": "mix", "cat": "mxb", "size": 3, "ko": "믹싱", "en": "Mixing", "kd": "여러 트랙의 크기, 위치, 음색을 맞춰 한 곡으로 만드는 작업", "ed": "Balancing level, place and tone so many tracks become one song", "date": "2026-12-24"},
-{"id": "fader", "cat": "mxb", "size": 2, "ko": "볼륨 밸런스", "en": "Level balance", "kd": "트랙끼리의 크기 비율. 믹싱에서 가장 먼저 잡는 것", "ed": "How loud tracks are against each other, usually set first", "date": "2026-12-24"},
+{"id": "fader", "cat": "mxb", "size": 2, "ko": "볼륨 밸런스", "en": "Level balance", "kd": "트랙끼리의 크기 비율. 무엇이 앞에 들리고 뒤에 들리는지를 정한다", "ed": "How loud tracks are against each other. It decides what sounds close and what sits back", "date": "2026-12-24"},
 {"id": "gain", "cat": "mxb", "size": 2, "ko": "게인 스테이징", "en": "Gain staging", "kd": "단계마다 레벨을 알맞게 맞춰 잡음과 클리핑을 피하는 것", "ed": "Keeping a healthy level at every stage to avoid noise and clipping", "date": "2026-12-24"},
 {"id": "ref", "cat": "mxb", "size": 1, "ko": "레퍼런스", "en": "Reference track", "kd": "비교 기준으로 삼는 곡. 크기를 맞춰 놓고 비교해야 정확함", "ed": "A song to compare with, matched in loudness first", "date": "2026-12-24"},
 {"id": "insert", "cat": "mxb", "size": 1, "ko": "Insert", "en": "Insert", "kd": "트랙 소리 전체가 이펙트를 지나가게 거는 방식 (EQ, 컴프레서)", "ed": "The whole track passes through the effect, as with EQ or compression", "date": "2026-12-24"},
