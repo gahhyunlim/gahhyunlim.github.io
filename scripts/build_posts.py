@@ -11,7 +11,7 @@
 title: 제목
 date: 2026-12-14
 summary: 목록에 보일 한 줄 (없어도 됨)
-map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json, sound.json)
+map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json, sound.json, mixing.json)
 ---
 본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
 """
@@ -145,7 +145,7 @@ def build(head, sec, name):
     return posts
 
 
-STUDY_MAPS = [("ai", "AI", "map.json"), ("sound", "Sound", "sound.json")]
+STUDY_MAPS = [("ai", "AI", "map.json"), ("sound", "Sound", "sound.json"), ("mixing", "Mixing", "mixing.json")]
 
 
 def study_map(head, posts):
@@ -184,7 +184,7 @@ def study_map(head, posts):
     main_html = ("<h1 class=\"vh\">Resources — LETO</h1>\n<section class=\"pg pgt\"><h2>Resources</h2></section>\n" + main_html
                  + (f"\n<section class=\"pg\">{items}</section>" if items else ""))
     h = page(head + '\n<link rel="stylesheet" href="/assets/study-map.css">', "Resources — LETO",
-             "AI와 음향을 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "resources")
+             "AI와 음향, 믹싱을 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "resources")
     # 안내 문구의 번역이 끝난 뒤에 그려야 해서 footer() 다음에 불러옴
     h = h.replace("<script>LETO.footer()</script>", '<script>LETO.footer()</script>\n<script src="/assets/study-map.js"></script>')
     open(os.path.join(ROOT, "resources", "index.html"), "w", encoding="utf-8").write(h)
