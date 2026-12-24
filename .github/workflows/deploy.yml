@@ -31,7 +31,7 @@ jobs:
       - name: Cache-bust shared assets
         run: |
           v=${GITHUB_SHA::7}
-          find . -name index.html -not -path './.git/*' -exec sed -i -E "s#/assets/(site\.js|site\.css|data\.js)\"#/assets/\1?v=$v\"#g" {} +
+          find . -name index.html -not -path './.git/*' -exec sed -i -E "s#/assets/(site\.js|site\.css|data\.js|study-map\.js|study-map\.css)\"#/assets/\1?v=$v\"#g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

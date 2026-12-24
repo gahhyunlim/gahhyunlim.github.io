@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Journal·Resources 페이지 만들기 (배포 때 자동 실행).
+"""Journal·Resources·Study map 페이지 만들기 (배포 때 자동 실행).
 
 {journal,resources}/posts/YYYY-MM-DD-slug.md 파일들을 읽어
   <코너>/index.html          글 목록
@@ -11,6 +11,7 @@
 title: 제목
 date: 2026-12-14
 summary: 목록에 보일 한 줄 (없어도 됨)
+map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json)
 ---
 본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
 """
@@ -85,6 +86,7 @@ def read_post(path):
     slug = meta.get("slug") or (fm.group(2) if fm else name)
     title = meta.get("title") or slug
     return {"title": title, "date": date, "slug": slug, "summary": meta.get("summary", ""),
+            "map": [x.strip() for x in meta.get("map", "").split(",") if x.strip()],
             "draft": meta.get("draft", "").lower() in ("true", "yes", "1"), "body": body}
 
 
@@ -137,12 +139,49 @@ def build(head, sec, name):
     feed = [{"title": p["title"], "date": p["date"], "url": f"/{sec}/{p['slug']}/"} for p in posts[:5]]
     open(os.path.join(ROOT, sec, "feed.json"), "w", encoding="utf-8").write(json.dumps(feed, ensure_ascii=False))
     print(f"{sec}: {len(posts)} post(s)")
+    return posts
+
+
+def study_map(head, posts):
+    """study-map/map.json + 글의 map: 항목 → study-map/index.html"""
+    src = os.path.join(ROOT, "study-map", "map.json")
+    if not os.path.exists(src):
+        return
+    data = json.load(open(src, encoding="utf-8"))
+    spots = {x["id"]: x for x in data["cats"] + data["nodes"]}
+    for p in sorted(posts, key=lambda p: p["date"], reverse=True):
+        for i in p["map"]:
+            if i in spots:
+                spots[i].setdefault("links", []).append({"title": p["title"], "date": p["date"], "url": p["url"]})
+            else:
+                print(f"study-map: '{i}' 없음 ({p['slug']})")
+    # 화면에 안 쓰는 설명은 map.json에만 두고 페이지에는 안 넣음
+    data["nodes"] = [{k: v for k, v in n.items() if k not in ("kd", "ed", "date")} for n in data["nodes"]]
+    data["edges"] = [e[:2] for e in data["edges"]]
+    blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    main_html = f"""<h1 class="vh">Study map — LETO</h1>
+<section class="sm" id="sm-top">
+<div class="hd"><h2>Study map</h2></div>
+<div class="cats" id="sm-cats"></div>
+<div class="box"><div class="stage"><canvas id="sm-cv" tabindex="0" role="img" aria-label="Study map 3D"></canvas>
+<div class="zm"><button type="button" id="sm-out" aria-label="축소">−</button><button type="button" id="sm-in" aria-label="확대">+</button><button type="button" id="sm-reset" data-en="Reset">처음으로</button></div></div></div>
+<div class="all" id="sm-all"></div>
+</section>
+<script type="application/json" id="sm-data">{blob}</script>"""
+    h = page(head + '\n<link rel="stylesheet" href="/assets/study-map.css">', "Study map — LETO",
+             "AI를 공부하며 배운 개념과 그 연결을 3차원으로 돌려보는 지도", main_html, "map")
+    # 안내 문구의 번역이 끝난 뒤에 그려야 해서 footer() 다음에 불러옴
+    h = h.replace("<script>LETO.footer()</script>", '<script>LETO.footer()</script>\n<script src="/assets/study-map.js"></script>')
+    open(os.path.join(ROOT, "study-map", "index.html"), "w", encoding="utf-8").write(h)
+    print(f"study-map: {len(data['nodes'])} concepts")
 
 
 def main():
     head = head_from_index()
+    posts = []
     for sec, name in SECTIONS:
-        build(head, sec, name)
+        posts += [dict(p, url=f"/{sec}/{p['slug']}/") for p in build(head, sec, name)]
+    study_map(head, posts)
 
 
 if __name__ == "__main__":

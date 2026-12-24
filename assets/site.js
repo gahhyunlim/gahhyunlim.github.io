@@ -5,7 +5,7 @@ let lang=null;try{lang=localStorage.getItem("leto-lang")}catch(e){}
 if(lang!=="ko"&&lang!=="en")lang=/bot|crawl|spider|yeti|daum/i.test(navigator.userAgent)||/^ko\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"ko")?"ko":"en";
 const EN=lang==="en",L=(k,e)=>EN?e:k;
 document.documentElement.lang=lang;
-const MENU=[["Works","/"],["Journal","/journal/"],["Resources","/resources/"]];
+const MENU=[["Works","/"],["Journal","/journal/"],["Resources","/resources/"],["Study map","/study-map/"]];
 const path=location.pathname.replace(/index\.html$/,"");
 const isCur=h=>h==="/"?path==="/":path.startsWith(h);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);

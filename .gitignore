@@ -2,3 +2,4 @@ journal/*
 !journal/posts/
 resources/*
 !resources/posts/
+study-map/index.html
