@@ -10,6 +10,10 @@
 .sm .stage{position:relative;height:clamp(440px,74svh,780px)}
 .sm canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .sm canvas.drag{cursor:grabbing}.sm canvas.hit{cursor:pointer}
+.sm .nt{position:absolute;top:16px;left:clamp(12px,3vw,32px);width:min(340px,calc(100% - 24px));padding:12px 14px;border:1px solid var(--ink);background:var(--bg);pointer-events:none}
+.sm .nt[hidden]{display:none}
+.sm .nt b{display:flex;align-items:center;gap:7px;font:700 16px/1.3 Archivo,Pretendard,sans-serif}
+.sm .nt p{margin:6px 0 0;font-size:14px;line-height:1.55;word-break:keep-all}
 .sm .zm{position:absolute;left:clamp(12px,3vw,32px);bottom:16px;display:flex;border:1px solid var(--ink);background:var(--bg)}
 .sm .zm button{min-width:44px;height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font:500 14px/1 Archivo,Pretendard,sans-serif}
 .sm .zm button+button{border-left:1px solid var(--line)}

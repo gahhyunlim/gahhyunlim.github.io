@@ -57,6 +57,8 @@ const dot=c=>`<i class="dt" style="--c:${c.color}"></i>`;
 const links=a=>(a||[]).map(l=>`<li class="lk"><a href="${esc(l.url)}"${/^http/.test(l.url)?' target="_blank" rel="noopener"':""}>${esc(EN&&l.en||l.title)}</a></li>`).join("");
 function show(){
   document.querySelectorAll("#sm-cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+  // 누른 개념의 뜻
+  const nt=$("sm-nt");nt.hidden=!sel;nt.innerHTML=sel?`<b>${dot(cats[sel.cat])}${esc(name(sel))}</b><p>${esc(T(sel.kd,sel.ed))}</p>`:"";
   ask()}
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const face=([x,y,z],k)=>{const t=[near(yaw,Math.atan2(-x,z)),Math.max(-1.1,Math.min(1.1,Math.atan2(y,Math.hypot(x,z)))),k];if(still)[yaw,pitch,zoom]=t;else to=t};

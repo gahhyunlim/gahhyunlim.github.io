@@ -155,8 +155,7 @@ def study_map(head, posts):
                 spots[i].setdefault("links", []).append({"title": p["title"], "date": p["date"], "url": p["url"]})
             else:
                 print(f"study-map: '{i}' 없음 ({p['slug']})")
-    # 화면에 안 쓰는 설명은 map.json에만 두고 페이지에는 안 넣음
-    data["nodes"] = [{k: v for k, v in n.items() if k not in ("kd", "ed", "date")} for n in data["nodes"]]
+    data["nodes"] = [{k: v for k, v in n.items() if k not in ("date",)} for n in data["nodes"]]
     data["edges"] = [e[:2] for e in data["edges"]]
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     main_html = f"""<h1 class="vh">Study map — LETO</h1>
@@ -164,6 +163,7 @@ def study_map(head, posts):
 <div class="hd"><h2>Study map</h2></div>
 <div class="cats" id="sm-cats"></div>
 <div class="box"><div class="stage"><canvas id="sm-cv" tabindex="0" role="img" aria-label="Study map 3D"></canvas>
+<div class="nt" id="sm-nt" aria-live="polite" hidden></div>
 <div class="zm"><button type="button" id="sm-out" aria-label="축소">−</button><button type="button" id="sm-in" aria-label="확대">+</button><button type="button" id="sm-reset" data-en="Reset">처음으로</button></div></div></div>
 <div class="all" id="sm-all"></div>
 </section>
