@@ -62,7 +62,7 @@ window.LETO={en:EN,footer(){
   <div class="links">
     <a href="${KAKAO}" target="_blank" rel="noopener"><b>Kakaotalk</b><span>open.kakao.com/o/shlgVZ1d</span></a>
     <div class="ig"><b>Instagram</b><span><a href="${IG1}" target="_blank" rel="noopener">@gahhyun_</a><a href="${IG2}" target="_blank" rel="noopener">@letomakesmusic</a></span></div>
-    <a href="mailto:gahhyunlim@naver.com"><b>Email</b><span>gahhyunlim@naver.com</span></a>
+    <a href="mailto:gahhyunlim@naver.com" id="mail"><b>Email</b><span>gahhyunlim@naver.com</span></a>
   </div>
 </div></section>
 <footer><div class="wrap">© Studio LETO${L(" · 스튜디오 레토","")}</div></footer>
@@ -78,8 +78,12 @@ window.LETO={en:EN,footer(){
   const say=t=>{msg.textContent=t;msg.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>msg.classList.remove("on"),2000)};
   const copy=async u=>{
     try{await navigator.clipboard.writeText(u);return true}catch(e){}
-    const i=document.createElement("textarea");i.value=u;i.readOnly=true;i.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
-    document.body.append(i);i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}i.remove();sh.focus({preventScroll:true});return ok};
+    const i=document.createElement("textarea"),ae=document.activeElement;i.value=u;i.readOnly=true;i.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.append(i);i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}i.remove();(ae||sh).focus({preventScroll:true});return ok};
+  // 이메일: 메일 앱을 열지 않고 주소 복사
+  document.getElementById("mail").addEventListener("click",async e=>{
+    e.preventDefault();const m="gahhyunlim@naver.com";
+    say(await copy(m)?L("이메일 주소 복사됨","Email address copied"):m)});
   sh.addEventListener("click",async()=>{
     const u=location.origin+path;
     if(navigator.share&&matchMedia("(pointer: coarse)").matches){
