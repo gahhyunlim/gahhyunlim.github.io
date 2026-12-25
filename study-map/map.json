@@ -7,7 +7,7 @@
 {"id": "eval", "ko": "평가", "en": "Evaluation", "color": "#b98a2a"}
 ],
 "nodes":[
-{"id": "gen", "cat": "ml", "size": 3, "date": "2026-12-22", "ko": "일반화", "en": "Generalization", "kd": "처음 보는 데이터도 잘 맞히는 능력. 모델을 만드는 진짜 목적", "ed": "Doing well on data the model has never seen. The real goal of training"},
+{"id": "gen", "cat": "ml", "size": 3, "date": "2026-12-22", "ko": "Generalization", "en": "Generalization", "kd": "처음 보는 데이터도 잘 맞히는 능력. 모델을 만드는 진짜 목적", "ed": "Doing well on data the model has never seen. The real goal of training"},
 {"id": "ml", "cat": "ml", "size": 3, "date": "2026-12-23", "ko": "머신러닝", "en": "Machine learning", "kd": "사람이 규칙을 짜지 않고, 데이터에서 규칙을 배우게 하는 방법", "ed": "Learning rules from data instead of writing them by hand"},
 {"id": "sup", "cat": "ml", "size": 2, "date": "2026-12-23", "ko": "지도학습", "en": "Supervised learning", "kd": "피처와 정답을 같이 주고 가르치는 방법 (장르가 적힌 곡으로 새 곡의 장르 맞히기)", "ed": "Learning from features paired with answers, such as songs tagged by genre"},
 {"id": "unsup", "cat": "ml", "size": 2, "date": "2026-12-23", "ko": "비지도학습", "en": "Unsupervised learning", "kd": "정답 없이 데이터의 구조를 찾는 방법 (취향이 비슷한 청취자끼리 묶기)", "ed": "Finding structure without answers, such as grouping listeners with similar taste"},
