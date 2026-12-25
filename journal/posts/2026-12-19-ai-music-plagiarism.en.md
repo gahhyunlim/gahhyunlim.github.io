@@ -69,7 +69,7 @@ Song A (8, 2, 7)
 Song B (1, 8, 1)
 Song C (8, 3, 7)
 
-![](/assets/journal/2026-12-w4-plagiarism-03.png)
+![](/assets/journal/2026-12-w4-plagiarism-03-en.png)
 
 -> So which ones are similar? You can judge that Song A and Song C are similar.
 
@@ -79,13 +79,13 @@ and an AI trained to treat melody as important will represent songs with similar
 
 **3. So what counts as plagiarism?**
 
-![](/assets/journal/2026-12-w4-plagiarism-04.png)
+![](/assets/journal/2026-12-w4-plagiarism-04-en.png)
 
 Now that we have the scores, we need to work out which songs are similar. But this isn't as simple as you'd think. Here's an example. Say we split one song into 100 segments and analyze it. One song has a single segment that matches almost 100% while the rest is barely related, and another song is vaguely similar in every part. Then which one is plagiarism? Both? Neither? In the end, this is a matter of judgment that people have to take on.
 
 **4. Finding the original**
 
-![](/assets/journal/2026-12-w4-plagiarism-05.png)
+![](/assets/journal/2026-12-w4-plagiarism-05-en.png)
 
 Say an AI that somehow catches plagiarism by some standard has arrived. This AI can now listen to a suspicious song, pull out similar ones from among the songs stored as score sheets, and show them to you. Just like when you type a search term into Naver and related posts come up.
 
@@ -95,7 +95,7 @@ Here's another problem. Does the song that comes out as the number one match aut
 
 Let's set all of the problems above aside for now. To actually use AI to judge whether something is plagiarism, we also have to see which one of these AI guys is the smartest and most trustworthy. Songs that you can call "clearly plagiarism" are extremely rare to begin with, so if the AI just goes "none of these are plagiarism lol," its accuracy comes out quite high. If only one song in 100 is plagiarized, saying none of them are gives you 99% accuracy.
 
-![](/assets/journal/2026-12-w4-plagiarism-06.png)
+![](/assets/journal/2026-12-w4-plagiarism-06-en.png)
 
 So we can't use accuracy as a metric. Instead, we'll measure what are called **precision** and **recall** and combine them into a score called **F1** to see how reliable this guy's arrest record is.
 
@@ -111,7 +111,7 @@ Recall is the share of plagiarized songs that were actually caught. If recall is
 
 Ah, okay, so what about it? You have to make a deadly either-or choice.
 
-![](/assets/journal/2026-12-w4-plagiarism-07.png)
+![](/assets/journal/2026-12-w4-plagiarism-07-en.png)
 
 Setting a loose standard (over 60 points is plagiarism) : catches a lot of plagiarism, but also cracks down on songs that aren't plagiarism
 Setting a strict standard (only over 90 points is plagiarism) : fewer songs are wrongly accused, but plagiarized songs get missed
