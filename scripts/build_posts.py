@@ -138,7 +138,7 @@ def build(head, sec, name):
         main_html = (f'<article class="post"><div class="in"><a class="bk" href="/{sec}/">← {name}</a>\n'
                      f'<h1{data_en(p, "title")}>{html.escape(p["title"])}</h1>\n'
                      f'<p class="pd"><time datetime="{p["date"]}">{dot(p["date"])}</time></p>\n'
-                     + (f'<p class="tn l-en" lang="en">Automatically translated from the Korean original.</p>\n'
+                     + (f'<p class="tn l-en" lang="en">Automatically translated from Korean</p>\n'
                         f'<div class="bd l-en" lang="en">\n{md(p["en"]["body"])}\n</div>\n' if p["en"] else "")
                      + f'<div class="bd{" l-ko" if p["en"] else ""}" lang="ko">\n{md(p["body"])}\n</div></div></article>')
         out = os.path.join(ROOT, sec, p["slug"], "index.html")
