@@ -53,7 +53,9 @@ addEventListener("pageshow",()=>close(false));}
 
 window.LETO={en:EN,footer(){
   const s=document.currentScript;
-  if(document.querySelector(".post"))document.documentElement.lang="ko"; // 글 본문은 한국어
+  const tr=document.querySelector(".post .bd.l-en"); // 영어 번역본이 있는 글
+  if(document.querySelector(".post")&&!tr)document.documentElement.lang="ko"; // 번역본 없는 글은 한국어
+  if(EN&&tr){const h=document.querySelector(".post h1");if(h&&h.dataset.en)document.title=document.title.replace(h.textContent,()=>h.dataset.en)}
   if(EN)document.querySelectorAll("[data-en]").forEach(e=>{e.textContent=e.dataset.en});
   s.insertAdjacentHTML("beforebegin",`<section class="band contact" id="contact"><div class="wrap">
   <h2>Contact</h2>

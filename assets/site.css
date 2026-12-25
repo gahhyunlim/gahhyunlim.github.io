@@ -278,6 +278,8 @@ html.dw-lock{overflow:hidden}
 .post .bk{display:inline-block;font-size:13px;color:var(--mute);text-decoration:none;margin-bottom:28px}.post .bk:hover{color:var(--ink)}
 .post h1{font:700 clamp(26px,3.4vw,36px)/1.2 Archivo,Pretendard,sans-serif;letter-spacing:-.02em;margin:0}
 .post .pd{margin:10px 0 0;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+html[lang=en] .l-ko,html:not([lang=en]) .l-en{display:none}
+.post .tn{margin:6px 0 0;color:var(--mute);font-size:13px}
 .post .bd{margin-top:32px;padding-top:28px;border-top:1px solid var(--line);font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
 .post .bd p{margin:0 0 1.3em}
 .post .bd h2,.post .bd h3{font-family:Archivo,Pretendard,sans-serif;font-weight:700;letter-spacing:-.01em;margin:2em 0 .7em;line-height:1.3}

@@ -13,6 +13,7 @@ date: 2026-12-14
 summary: 목록에 보일 한 줄 (없어도 됨)
 map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json, sound.json, mixing.json)
 ---
+영어 번역본: 같은 이름에 .en.md를 붙인 파일(title + 본문). 있으면 EN 화면에서 번역본과 '자동 번역' 표기가 나온다.
 본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
 """
 import html, json, os, re, sys
@@ -102,13 +103,18 @@ def dot(d):
     return d.replace("-", ".")
 
 
+def data_en(p, k):
+    v = (p.get("en") or {}).get(k)
+    return f' data-en="{html.escape(v)}"' if v else ""
+
+
 def post_list(sec, posts):
     if not posts:
         return ""
     items = "\n".join(
         f'<li><a href="/{sec}/{p["slug"]}/"><time class="wd" datetime="{p["date"]}">{dot(p["date"])}</time>'
-        f'<span class="wt">{html.escape(p["title"])}</span>'
-        + (f'<span class="ws">{html.escape(p["summary"])}</span>' if p["summary"] else "")
+        f'<span class="wt"{data_en(p, "title")}>{html.escape(p["title"])}</span>'
+        + (f'<span class="ws"{data_en(p, "summary")}>{html.escape(p["summary"])}</span>' if p["summary"] else "")
         + "</a></li>" for p in posts)
     return f'<ul class="wl">\n{items}\n</ul>'
 
@@ -118,17 +124,23 @@ def build(head, sec, name):
     posts = []
     if os.path.isdir(posts_dir):
         for f in sorted(os.listdir(posts_dir)):
-            if f.endswith(".md"):
+            if f.endswith(".md") and not f.endswith(".en.md"):
                 p = read_post(os.path.join(posts_dir, f))
+                en = os.path.join(posts_dir, f[:-3] + ".en.md")
+                p["en"] = read_post(en) if os.path.exists(en) else None
+                if not p["en"] and not p["draft"]:
+                    print(f"{sec}: 영어 번역본 없음 ({f})")
                 if not p["draft"]:
                     posts.append(p)
     posts.sort(key=lambda p: p["date"], reverse=True)
 
     for p in posts:
         main_html = (f'<article class="post"><div class="in"><a class="bk" href="/{sec}/">← {name}</a>\n'
-                     f'<h1>{html.escape(p["title"])}</h1>\n'
+                     f'<h1{data_en(p, "title")}>{html.escape(p["title"])}</h1>\n'
                      f'<p class="pd"><time datetime="{p["date"]}">{dot(p["date"])}</time></p>\n'
-                     f'<div class="bd">\n{md(p["body"])}\n</div></div></article>')
+                     + (f'<p class="tn l-en" lang="en">Automatically translated from the Korean original.</p>\n'
+                        f'<div class="bd l-en" lang="en">\n{md(p["en"]["body"])}\n</div>\n' if p["en"] else "")
+                     + f'<div class="bd{" l-ko" if p["en"] else ""}" lang="ko">\n{md(p["body"])}\n</div></div></article>')
         out = os.path.join(ROOT, sec, p["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page(head, f'{p["title"]} — LETO {name}', p["summary"], main_html, sec))
@@ -139,7 +151,7 @@ def build(head, sec, name):
     open(os.path.join(ROOT, sec, "index.html"), "w", encoding="utf-8").write(
         page(head, f"{name} — LETO", "", idx, sec))
     # 홈 미리 보기용: 최근 글 5개 (제목·날짜·주소)
-    feed = [{"title": p["title"], "date": p["date"], "url": f"/{sec}/{p['slug']}/"} for p in posts[:5]]
+    feed = [{"title": p["title"], "en": (p["en"] or {}).get("title", ""), "date": p["date"], "url": f"/{sec}/{p['slug']}/"} for p in posts[:5]]
     open(os.path.join(ROOT, sec, "feed.json"), "w", encoding="utf-8").write(json.dumps(feed, ensure_ascii=False))
     print(f"{sec}: {len(posts)} post(s)")
     return posts
