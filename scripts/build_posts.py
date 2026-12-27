@@ -14,7 +14,7 @@ summary: 목록에 보일 한 줄 (없어도 됨)
 map: loss, linreg   Study map에 링크를 걸 개념 또는 분야 id (없어도 됨, id는 study-map/map.json, sound.json, mixing.json)
 ---
 영어 번역본: 같은 이름에 .en.md를 붙인 파일(title + 본문). 있으면 EN 화면에서 번역본과 '자동 번역' 표기가 나온다.
-본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 |)
+본문 (마크다운: # 소제목, **굵게**, *기울임*, [링크](주소), ![사진](주소), > 인용, - 목록, ---, | 표 | (칸 안 줄바꿈은 <br>, ○ △ ✕만 있는 칸은 색이 붙음))
 """
 import html, json, os, re, sys
 
@@ -40,6 +40,16 @@ def inline(s):
     return s
 
 
+# 표 안의 채점 표시: ○ 초록, △ 노랑, ✕ 빨강
+MARKS = {"○": "mk-o", "△": "mk-t", "✕": "mk-x"}
+
+
+def cell(c):
+    if c in MARKS:
+        return f'<td class="mk {MARKS[c]}">{c}</td>'
+    return "<td>" + "<br>".join(inline(x) for x in c.split("<br>")) + "</td>"
+
+
 def md(text):
     out = []
     for block in re.split(r"\n\s*\n", text.strip()):
@@ -56,7 +66,7 @@ def md(text):
             rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
             rows = [r for r in rows if not all(re.fullmatch(r":?-{3,}:?", c) for c in r)]
             th = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
-            tb = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            tb = "".join("<tr>" + "".join(cell(c) for c in r) + "</tr>" for r in rows[1:])
             out.append(f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
         elif all(l.startswith(">") for l in lines):
             out.append("<blockquote><p>" + "<br>".join(inline(l[1:].strip()) for l in lines) + "</p></blockquote>")
