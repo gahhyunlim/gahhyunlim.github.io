@@ -1,8 +1,6 @@
 ---
 title: Can AI Catch Music Plagiarism?
 ---
-Can AI Catch Music Plagiarism?
-
 - Thoughts on AI's role at the border between reference and plagiarism
 
 **Introduction**
